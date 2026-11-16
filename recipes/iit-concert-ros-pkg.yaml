@@ -10,21 +10,21 @@ build:
   type: cmake
   cmakelists:
     - concert_resources: concert_resources
-    - concert_urdf: concert_urdf
-    - concert_srdf: concert_srdf
     - concert_usd: concert_usd
     - concert_gazebo: concert_gazebo
+    - concert_mujoco: concert_mujoco
     - concert_odometry_ros2: concert_odometry_ros2
     - concert_examples: concert_examples
     - concert_cartesio: concert_cartesio
     - concert_isaac: concert_isaac
     - concert_tests: concert_tests
+
 depends:
   - modular
   - velodyne_simulator
   - xbot2_gui_server
+  - centauro_cartesio
+  - xbot2_mujoco
+  - realsense_gazebo_description
   - xbot2_ros
   - concert_launcher
-    #  - realsense_gazebo_description
-    #- velodyne_description
-    #- velodyne_gazebo_plugins
