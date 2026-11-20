@@ -1,16 +1,42 @@
+# concert_navigation has no repository of its own: its sources are concert_nav_workspace's
+# src/concert_navigation. Clone that workspace (git clone --recursive) instead.
 clone:
-  type: git
-  server: github.com
-  repository: ADVRHumanoids/concert_nav2.git
-  tag: master
-  recursive: true
+  type: custom
+  cmd:
+    - echo "concert_navigation lives in concert_nav_workspace (src/concert_navigation), clone that" >&2 && false
 
 build:
   type: cmake
   cmakelists:
-    - concert_navigation: concert_navigation
+    - concert_navigation: .
+  args_if:
+    robot:
+      - -DCONCERT_NAVIGATION_SIM=OFF
 
 depends:
- - pointcloud_to_laserscan
- - ira_laser_tools
- - concert_mapping
+  - lio_mapping
+
+# The sim's robot (concert_mujoco, concert_gazebo, concert_examples, omnisteering); on the robot
+# XBot2 and omnisteering are already installed.
+depends_if:
+  "not mode('robot')":
+    - iit-concert-ros-pkg
+
+system_depends:
+  - ros-jazzy-nav2-planner
+  - ros-jazzy-nav2-controller
+  - ros-jazzy-nav2-mppi-controller
+  - ros-jazzy-nav2-smac-planner
+  - ros-jazzy-nav2-bt-navigator
+  - ros-jazzy-nav2-lifecycle-manager
+  - ros-jazzy-nav2-costmap-2d
+  - ros-jazzy-nav2-rviz-plugins
+  - ros-jazzy-grid-map-core
+  - ros-jazzy-grid-map-ros
+  - ros-jazzy-grid-map-msgs
+  - ros-jazzy-grid-map-rviz-plugin
+  - ros-jazzy-robot-state-publisher
+  - ros-jazzy-pluginlib
+  - ros-jazzy-tf2-ros
+  - ros-jazzy-pcl-conversions
+  - ros-jazzy-teleop-twist-keyboard
