@@ -9,8 +9,10 @@ build:
   type: cmake
   cmakelists:
     - lidar_deskew: lidar_deskew
+    - lidar_merger: lidar_merger
     - fast_lio: fast_lio
     - elevation_mapping_cpp: elevation_mapping_cpp
+    - lio_mapping_gui: lio_mapping_gui
     - lio_mapping: lio_mapping
 
 system_depends:
@@ -26,3 +28,4 @@ system_depends:
   - ros-jazzy-gtsam
   - pcl-tools
   - tmux
+  - libimgui-dev  # optional: without it lio_mapping_gui is not built
