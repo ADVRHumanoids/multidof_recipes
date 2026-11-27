@@ -1,0 +1,15 @@
+# Dummy: factor_graph_state_estimation is not versioned yet; src/factor_graph_state_estimation exists, so forest never clones it.
+clone:
+  type: git
+  server: github.com
+  repository: ADVRHumanoids/factor_graph_state_estimation.git
+  tag: master
+
+build:
+  type: cmake
+
+depends:
+  - robot_debug_viz  # its viz presets
+
+system_depends:
+  - ros-jazzy-gtsam

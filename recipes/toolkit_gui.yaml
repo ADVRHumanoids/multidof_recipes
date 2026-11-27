@@ -1,0 +1,15 @@
+# Dear ImGui debug viewer, a submodule of lio_mapping and factor_graph_state_estimation: built once
+# here (their recipes do not build their submodule copies).
+clone:
+  type: git
+  server: github.com
+  repository: ADVRHumanoids/toolkit_gui.git
+  tag: master
+
+build:
+  type: cmake
+
+system_depends:
+  - libimgui-dev  # optional: without it toolkit_gui is not built
+  - libglew-dev
+  - libassimp-dev

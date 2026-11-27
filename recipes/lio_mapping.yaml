@@ -15,6 +15,9 @@ build:
     - lio_mapping_gui: lio_mapping_gui
     - lio_mapping: lio_mapping
 
+depends:
+  - robot_debug_viz  # its viz presets
+
 system_depends:
   - ros-jazzy-pcl-ros
   - ros-jazzy-pcl-conversions
