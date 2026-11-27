@@ -12,11 +12,10 @@ build:
     - lidar_merger: lidar_merger
     - fast_lio: fast_lio
     - elevation_mapping_cpp: elevation_mapping_cpp
-    - lio_mapping_gui: lio_mapping_gui
     - lio_mapping: lio_mapping
 
 depends:
-  - robot_debug_viz  # its viz presets
+  - toolkit_gui  # robot_debug_viz, with its viz presets
 
 system_depends:
   - ros-jazzy-pcl-ros
@@ -31,4 +30,3 @@ system_depends:
   - ros-jazzy-gtsam
   - pcl-tools
   - tmux
-  - libimgui-dev  # optional: without it lio_mapping_gui is not built

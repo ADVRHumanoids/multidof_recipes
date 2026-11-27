@@ -9,7 +9,7 @@ build:
   type: cmake
 
 depends:
-  - robot_debug_viz  # its viz presets
+  - toolkit_gui  # robot_debug_viz, with its viz presets
 
 system_depends:
   - ros-jazzy-gtsam
