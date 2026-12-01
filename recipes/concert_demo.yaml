@@ -1,0 +1,21 @@
+clone:
+  type: git
+  server: github.com
+  repository: advrhumanoids/concert_demo.git
+  tag: ros2
+
+build:
+  type: cmake
+  cmakelists:
+    - concert_demo_utils: concert_demo_utils
+    - concert_vision: concert_vision
+    - concert_autonomous_drilling: concert_autonomous_drilling
+    - force_follow_me: force_follow_me
+    - concert_contact_detection: concert_contact_detection
+
+depends:
+  - cartesian_interface
+  - xbot2_interface
+  - iit-concert-ros-pkg
+  - xbot2
+  - estimation_utils
