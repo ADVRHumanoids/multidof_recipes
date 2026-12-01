@@ -26,6 +26,7 @@ depends_if:
 system_depends:
   - ros-jazzy-nav2-planner
   - ros-jazzy-nav2-controller
+  - ros-jazzy-nav2-velocity-smoother
   - ros-jazzy-nav2-mppi-controller
   - ros-jazzy-nav2-smac-planner
   - ros-jazzy-nav2-bt-navigator
