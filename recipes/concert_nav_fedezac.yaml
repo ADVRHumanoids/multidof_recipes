@@ -1,0 +1,42 @@
+clone:
+  type: git
+  server: github.com
+  repository: advrhumanoids/concert_nav_fedezac.git
+  tag: main
+  recursive: true
+
+build:
+  type: cmake
+  cmakelists:
+    - concert_nav_fedezac: .
+  args_if:
+    robot:
+      - -DCONCERT_NAV_FEDEZAC_SIM=OFF
+
+depends:
+  - lio_mapping
+
+# The sim's robot (URDFs, XBot2 on MuJoCo, omnisteering); on the robot XBot2 is already installed.
+depends_if:
+  "not mode('robot')":
+    - iit-concert-ros-pkg
+    - centauro_cartesio
+    - xbot2_mujoco
+
+system_depends:
+  - ros-jazzy-nav2-planner
+  - ros-jazzy-nav2-controller
+  - ros-jazzy-nav2-mppi-controller
+  - ros-jazzy-nav2-smac-planner
+  - ros-jazzy-nav2-bt-navigator
+  - ros-jazzy-nav2-lifecycle-manager
+  - ros-jazzy-nav2-costmap-2d
+  - ros-jazzy-nav2-rviz-plugins
+  - ros-jazzy-grid-map-core
+  - ros-jazzy-grid-map-ros
+  - ros-jazzy-grid-map-msgs
+  - ros-jazzy-grid-map-rviz-plugin
+  - ros-jazzy-pluginlib
+  - ros-jazzy-tf2-ros
+  - ros-jazzy-tf2-eigen
+  - ros-jazzy-teleop-twist-keyboard
