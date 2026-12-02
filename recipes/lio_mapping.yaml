@@ -18,15 +18,15 @@ depends:
   - toolkit_gui  # robot_debug_viz, with its viz presets
 
 system_depends:
-  - ros-jazzy-pcl-ros
-  - ros-jazzy-pcl-conversions
-  - ros-jazzy-grid-map-msgs
-  - ros-jazzy-grid-map-rviz-plugin
-  - ros-jazzy-tf2-eigen
-  - ros-jazzy-rosbag2-storage-mcap
+  - ros-${ROS_DISTRO}-pcl-ros
+  - ros-${ROS_DISTRO}-pcl-conversions
+  - ros-${ROS_DISTRO}-grid-map-msgs
+  - ros-${ROS_DISTRO}-grid-map-rviz-plugin
+  - ros-${ROS_DISTRO}-tf2-eigen
+  - ros-${ROS_DISTRO}-rosbag2-storage-mcap
   - libyaml-cpp-dev
   - libopencv-dev
   - libtbb-dev
-  - ros-jazzy-gtsam
+  - ros-${ROS_DISTRO}-gtsam
   - pcl-tools
   - tmux
