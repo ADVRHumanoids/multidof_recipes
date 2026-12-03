@@ -7,9 +7,31 @@ clone:
   tag: master
 
 build:
-  type: cmake
+  # ROS lyrical's ament_cmake dropped ament_target_dependencies: patch first, as osqp does.
+  type: custom
+  cmd:
+    - >-
+      cd "{srcdir}" &&
+      (git apply --reverse --check ../../recipes/multidof_recipes/patch/toolkit_gui/toolkit_gui-00.patch 2>/dev/null ||
+      git apply ../../recipes/multidof_recipes/patch/toolkit_gui/toolkit_gui-00.patch)
+    # vendored ImPlot 0.16 does not build against imgui 1.92 (Ubuntu 26.04): use upstream ImPlot v0.17
+    - >-
+      rm -rf "{srcdir}/../../build/implot_upstream" &&
+      git clone -q https://github.com/epezent/implot.git "{srcdir}/../../build/implot_upstream" &&
+      git -C "{srcdir}/../../build/implot_upstream" checkout -q v0.17 &&
+      cp "{srcdir}/../../build/implot_upstream"/implot.cpp "{srcdir}/../../build/implot_upstream"/implot.h
+      "{srcdir}/../../build/implot_upstream"/implot_internal.h "{srcdir}/../../build/implot_upstream"/implot_items.cpp
+      "{srcdir}/third_party/implot/"
+    - >-
+      cmake -S "{srcdir}" -B "{srcdir}/../../build/toolkit_gui"
+      -DCMAKE_INSTALL_PREFIX="{installdir}" -DCMAKE_BUILD_TYPE=Release
+    - cmake --build "{srcdir}/../../build/toolkit_gui" --target install --parallel {jobs}
+
+depends:
+  - grid_map  # grid_map_msgs, not released for lyrical yet
 
 system_depends:
   - libimgui-dev  # optional: without it toolkit_gui is not built
   - libglew-dev
+  - libglfw3-dev
   - libassimp-dev

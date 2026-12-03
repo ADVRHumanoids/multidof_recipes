@@ -16,12 +16,11 @@ build:
 
 depends:
   - toolkit_gui  # robot_debug_viz, with its viz presets
+  - grid_map  # not released for lyrical yet: built from source
 
 system_depends:
   - ros-${ROS_DISTRO}-pcl-ros
   - ros-${ROS_DISTRO}-pcl-conversions
-  - ros-${ROS_DISTRO}-grid-map-msgs
-  - ros-${ROS_DISTRO}-grid-map-rviz-plugin
   - ros-${ROS_DISTRO}-tf2-eigen
   - ros-${ROS_DISTRO}-rosbag2-storage-mcap
   - libyaml-cpp-dev

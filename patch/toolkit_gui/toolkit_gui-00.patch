@@ -1,0 +1,81 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index 8219679..8bd0342 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -127,21 +127,21 @@ target_link_libraries(
+     urdfdom::urdfdom_model
+     assimp::assimp
+ )
+-ament_target_dependencies(
++target_link_libraries(
+     toolkit_gui
+-    rclcpp
+-    std_msgs
+-    sensor_msgs
+-    nav_msgs
+-    geometry_msgs
+-    map_msgs
+-    visualization_msgs
+-    grid_map_msgs
+-    tf2
+-    tf2_ros
+-    tf2_msgs
+-    ament_index_cpp
+-    rosidl_typesupport_introspection_cpp
++    rclcpp::rclcpp
++    ${std_msgs_TARGETS}
++    ${sensor_msgs_TARGETS}
++    ${nav_msgs_TARGETS}
++    ${geometry_msgs_TARGETS}
++    ${map_msgs_TARGETS}
++    ${visualization_msgs_TARGETS}
++    ${grid_map_msgs_TARGETS}
++    tf2::tf2
++    tf2_ros::tf2_ros
++    ${tf2_msgs_TARGETS}
++    ament_index_cpp::ament_index_cpp
++    rosidl_typesupport_introspection_cpp::rosidl_typesupport_introspection_cpp
+ )
+ 
+ install(TARGETS toolkit_gui DESTINATION lib/${PROJECT_NAME})
+diff --git a/src/displays/plot.cpp b/src/displays/plot.cpp
+index a72f906..d0b1942 100644
+--- a/src/displays/plot.cpp
++++ b/src/displays/plot.cpp
+@@ -111,7 +111,7 @@ class PlotDisplay : public Display
+             latest = tl.latest, window = tl.window, paused = tl.paused;
+         }
+         // No child window: ImPlot's would capture the wheel, which scrolls the Plots window.
+-        if (!ImPlot::BeginPlot(name_.c_str(), ImVec2(-1, height_), ImPlotFlags_NoChild)) {
++        if (!ImPlot::BeginPlot(name_.c_str(), ImVec2(-1, height_), ImPlotFlags_None)) {
+             return;
+         }
+         ImPlot::SetupAxes("t (s)", y_label_.empty() ? nullptr : y_label_.c_str(), ImPlotAxisFlags_None,
+diff --git a/src/tf_cache.cpp b/src/tf_cache.cpp
+index 4512c65..64d41af 100644
+--- a/src/tf_cache.cpp
++++ b/src/tf_cache.cpp
+@@ -1,6 +1,6 @@
+ #include "tf_cache.hpp"
+ 
+-#include <tf2/exceptions.h>
++#include <tf2/exceptions.hpp>
+ #include <tf2_ros/qos.hpp>
+ 
+ #include <algorithm>
+diff --git a/src/tf_cache.hpp b/src/tf_cache.hpp
+index bcd7545..8bfac43 100644
+--- a/src/tf_cache.hpp
++++ b/src/tf_cache.hpp
+@@ -4,9 +4,9 @@
+ #include "time_jump.hpp"
+ 
+ #include <rclcpp/rclcpp.hpp>
+-#include <tf2_ros/buffer.h>
++#include <tf2_ros/buffer.hpp>
+ #include <tf2_msgs/msg/tf_message.hpp>
+-#include <tf2_ros/transform_listener.h>
++#include <tf2_ros/transform_listener.hpp>
+ 
+ #include <atomic>
+ #include <memory>
