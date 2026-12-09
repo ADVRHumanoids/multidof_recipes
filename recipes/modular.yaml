@@ -17,3 +17,7 @@ build:
   cmakelists:
     - modular: .
     - modular_resources: src/modular/modular_resources
+
+# add_realsense includes its xacros: without it, cameras are dropped from the exported URDF
+depends:
+  - realsense_gazebo_description
