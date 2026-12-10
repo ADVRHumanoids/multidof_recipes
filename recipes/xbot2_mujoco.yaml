@@ -14,8 +14,8 @@ depends:
 system_depends:
   - libglfw3-dev
 
+# xbot2_mujoco's lidar backends: cpu (in mujoco-lidar) and warp. taichi has no Python 3.14
+# wheels (resolute), jax is not a backend xbot2_mujoco accepts.
 pip_depends:
   - mujoco-lidar
   - mujoco-lidar[warp]
-  - mujoco-lidar[jax]
-  - mujoco-lidar[taichi]
