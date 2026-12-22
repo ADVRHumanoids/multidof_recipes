@@ -26,6 +26,7 @@ system_depends:
   - libyaml-cpp-dev
   - libopencv-dev
   - libtbb-dev
+  - libnanoflann-dev
   - ros-${ROS_DISTRO}-gtsam
   - pcl-tools
   - tmux
